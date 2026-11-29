@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: awg
+      POSTGRES_PASSWORD: awg
+      POSTGRES_DB: awg
+    ports:
+      - "5433:5432"
+    volumes:
+      - awg_pg:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01.sql
+
+volumes:
+  awg_pg:
