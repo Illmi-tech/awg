@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageFrame } from "@/components/section-nav";
-import { ButtonLink, Crumb, Eyebrow, PhotoFrame, Section } from "@/components/ui";
+import { ButtonLink, Eyebrow, PageHero, PhotoFrame, Section } from "@/components/ui";
 import { facultyRail, people, practiceLeads } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Meet the Faculty" };
@@ -12,27 +12,22 @@ export default function FacultyPage() {
 
   return (
     <PageFrame kicker="On this page" items={facultyRail}>
-      <Section id="overview">
-        <Crumb
-          items={[
-            { href: "/", label: "Home" },
-            { href: "/about", label: "About Us" },
-            { label: "Meet the Faculty" },
-          ]}
-        />
-        <h1 className="max-w-4xl font-serif text-5xl leading-tight font-bold text-navy md:text-[3.4rem]">
-          Meet the Faculty
-        </h1>
-        <p className="mt-5 max-w-3xl text-[19px] leading-8 text-slate">
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/about", label: "About Us" },
+          { label: "Meet the Faculty" },
+        ]}
+        title="Meet the Faculty"
+      >
+        <p>
           The leaders and technical experts who bring research, programme, capacity-development and CSR expertise
           to every AWG assignment.
         </p>
-        <p className="mt-3 max-w-3xl text-[16px] leading-7 text-slate">
-          Each profile shows professional qualifications, areas of expertise and selected relevant experience.
-        </p>
-      </Section>
+        <p>Each profile shows professional qualifications, areas of expertise and selected relevant experience.</p>
+      </PageHero>
       {lead && (
-        <Section id="leadership" tone="mist">
+        <Section id="leadership">
           <Eyebrow>Leadership</Eyebrow>
           <div className="grid items-center gap-8 lg:grid-cols-[280px_1fr]">
             <PhotoFrame src={lead.image} alt="Faculty portrait" imageClassName="object-[center_18%]" className="min-h-80" />
@@ -42,9 +37,11 @@ export default function FacultyPage() {
               <p className="mt-4 max-w-2xl text-[17px] leading-8 text-slate">{lead.summary}</p>
               <p className="mt-4 text-[15px] text-slate">Qualifications. {lead.qualifications}</p>
               <p className="mt-1 text-[15px] text-slate">Expertise. {lead.expertise}</p>
-              <Link href={`/about/faculty/${lead.slug}`} className="mt-5 inline-flex text-[15px] font-medium text-navy">
-                Contact and full profile →
-              </Link>
+              <div className="mt-6">
+                <ButtonLink href={`/about/faculty/${lead.slug}`} variant="navy">
+                  View profile
+                </ButtonLink>
+              </div>
             </div>
           </div>
         </Section>
@@ -91,7 +88,7 @@ export default function FacultyPage() {
           </div>
         )}
       </Section>
-      <Section id="get-in-touch" tone="ink">
+      <Section id="get-in-touch" tone="navy">
         <h2 className="font-serif text-4xl font-bold md:text-5xl">Talk to the right expert.</h2>
         <p className="mt-4 max-w-xl text-[17px] leading-8 text-white/75">
           Tell us about your assignment and we will connect you with the people best placed to help.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Globe, Search, Sprout, Target, Users } from "lucide-react";
 import { PageFrame } from "@/components/section-nav";
 import { Reveal } from "@/components/reveal";
 import { ServiceIcon } from "@/components/service-icon";
@@ -17,28 +18,27 @@ import {
 export default function HomePage() {
   return (
     <PageFrame kicker="Explore AWG" items={homeRail}>
-      <Section id="overview" className="pt-16 md:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <Section id="overview" tone="ink" className="relative overflow-hidden pt-16 md:pt-20">
+        <div className="pointer-events-none absolute -top-24 right-[-6rem] h-72 w-72 rounded-full border border-white/10" />
+        <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <Eyebrow>Research | Advisory | Technical services</Eyebrow>
-            <h1 className="font-serif text-[2.6rem] leading-[1.08] font-bold text-navy sm:text-6xl lg:text-[4.5rem] lg:leading-[1.08]">
+            <h1 className="font-serif text-[2.6rem] leading-[1.08] font-bold text-white sm:text-6xl lg:text-[4.5rem] lg:leading-[1.08]">
               Evidence.
               <br />
               Strategy.
               <br />
-              Results.
+              <span className="text-gold">Results.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[19px] leading-[1.65] text-charcoal">
+            <p className="mt-6 max-w-xl text-[19px] leading-[1.65] text-white/80">
               We help organisations make informed decisions, strengthen institutional capacity and deliver
               effective programmes through research, advisory and technical services.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/services" variant="navy">
+              <ButtonLink href="/services" variant="ghost">
                 Explore Our Services
               </ButtonLink>
-              <ButtonLink href="/contact" variant="outline">
-                Discuss a Project
-              </ButtonLink>
+              <ButtonLink href="/contact">Discuss a Project</ButtonLink>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="who-we-are" tone="mist">
+      <Section id="who-we-are">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <Eyebrow>Who we are</Eyebrow>
@@ -78,20 +78,17 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="our-services">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Our services</Eyebrow>
-            <h2 className="max-w-xl font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
-              Our work is organised around four complementary service areas
-            </h2>
-          </div>
-          <TextLink href="/services">View all services</TextLink>
+      <Section id="our-services" tone="mist">
+        <div>
+          <Eyebrow>Our services</Eyebrow>
+          <h2 className="max-w-xl font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
+            Our work is organised around four complementary service areas
+          </h2>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {services.map((service, index) => (
-            <Reveal key={service.slug} delay={index * 0.05} className="border border-line bg-white p-7">
-              <div className="flex h-12 w-12 items-center justify-center bg-mist text-navy">
+            <Reveal key={service.slug} delay={index * 0.05} className="border-t-2 border-gold bg-white p-7">
+              <div className="flex h-12 w-12 items-center justify-center bg-sand text-navy">
                 <ServiceIcon name={service.icon} className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-serif text-[22px] leading-8 font-semibold text-navy">{service.title}</h3>
@@ -102,20 +99,29 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
+        <div className="mt-10 flex justify-center">
+          <ButtonLink href="/services" variant="navy">
+            View all services
+          </ButtonLink>
+        </div>
       </Section>
 
-      <Section id="why-awg" tone="mist">
+      <Section id="why-awg" tone="navy">
         <Eyebrow>Why AWG</Eyebrow>
-        <h2 className="max-w-2xl font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
+        <h2 className="max-w-2xl font-serif text-4xl leading-tight font-bold text-white md:text-5xl">
           Technical expertise grounded in practical context
         </h2>
-        <div className="mt-12 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3">
-          {whyAwg.map((item) => (
-            <article key={item.title} className="min-w-0 bg-mist p-6">
-              <h3 className="font-serif text-[22px] leading-7 font-semibold text-balance text-navy">{item.title}</h3>
-              <p className="mt-3 text-[15px] leading-7 text-slate">{item.body}</p>
-            </article>
-          ))}
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-5">
+          {whyAwg.map((item, index) => {
+            const Icon = [Search, Globe, Users, Target, Sprout][index] ?? Search;
+            return (
+              <article key={item.title} className="min-w-0 border-t border-gold pt-6">
+                <Icon className="h-6 w-6 text-gold" aria-hidden />
+                <h3 className="mt-5 font-serif text-[22px] leading-7 font-semibold text-balance text-white">{item.title}</h3>
+                <p className="mt-3 text-[15px] leading-7 text-white/75">{item.body}</p>
+              </article>
+            );
+          })}
         </div>
       </Section>
 
@@ -137,12 +143,17 @@ export default function HomePage() {
         </ul>
       </Section>
 
-      <Section id="our-foundation" tone="ink">
+      <Section id="our-foundation" tone="sand">
         <div className="grid items-center gap-10 lg:grid-cols-2">
+          <PhotoFrame
+            src={scenes.foundation}
+            alt="A teacher working with pupils in a Nigerian classroom"
+            caption="A learning session"
+          />
           <div>
             <Eyebrow>Our institutional foundation</Eyebrow>
-            <h2 className="font-serif text-4xl leading-tight font-bold md:text-5xl">Experience informed by practice</h2>
-            <div className="mt-6 space-y-4 text-[17px] leading-8 text-white/75">
+            <h2 className="font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">Experience informed by practice</h2>
+            <div className="mt-6 space-y-4 text-[17px] leading-8 text-slate">
               <p>
                 AWG Consulting is the consultancy and technical services arm of Illmi Children’s Foundation. It
                 draws on the Foundation’s practical experience in education, gender and protection,
@@ -154,20 +165,13 @@ export default function HomePage() {
               </p>
             </div>
             <div className="mt-8">
-              <ButtonLink href="/about" variant="light">
-                Learn about AWG Consulting
-              </ButtonLink>
+              <TextLink href="/about">Learn about AWG Consulting</TextLink>
             </div>
           </div>
-          <PhotoFrame
-            src={scenes.foundation}
-            alt="A teacher working with pupils in a Nigerian classroom"
-            caption="A learning session"
-          />
         </div>
       </Section>
 
-      <Section id="meet-the-faculty">
+      <Section id="meet-the-faculty" tone="mist">
         <Eyebrow>Meet the faculty</Eyebrow>
         <h2 className="font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">The people behind the work</h2>
         <p className="mt-4 max-w-3xl text-[17px] leading-8 text-slate">
@@ -176,7 +180,7 @@ export default function HomePage() {
         </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {people.slice(0, 4).map((person) => (
-            <Link key={person.slug} href={`/about/faculty/${person.slug}`} className="group border border-line">
+            <Link key={person.slug} href={`/about/faculty/${person.slug}`} className="group bg-white">
               <PhotoFrame
                 src={person.image}
                 alt="Faculty portrait"
@@ -193,12 +197,14 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="mt-8">
-          <TextLink href="/about/faculty">Meet the faculty</TextLink>
+        <div className="mt-10 flex justify-center">
+          <ButtonLink href="/about/faculty" variant="navy">
+            Meet the faculty
+          </ButtonLink>
         </div>
       </Section>
 
-      <Section id="our-work" tone="mist">
+      <Section id="our-work">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Selected work</Eyebrow>
@@ -226,19 +232,14 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section id="insights">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Insights</Eyebrow>
-            <h2 className="font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
-              Ideas and evidence for better decisions
-            </h2>
-          </div>
-          <TextLink href="/insights">Explore our insights</TextLink>
-        </div>
+      <Section id="insights" tone="mist">
+        <Eyebrow>Insights</Eyebrow>
+        <h2 className="max-w-xl font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
+          Ideas and evidence for better decisions
+        </h2>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {articles.slice(0, 3).map((article) => (
-            <Link key={article.slug} href={`/insights/${article.slug}`} className="group border border-line">
+            <Link key={article.slug} href={`/insights/${article.slug}`} className="group bg-white">
               <PhotoFrame src={article.image} alt={article.title} className="min-h-44" />
               <div className="p-5">
                 <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">{article.category}</p>
@@ -247,24 +248,34 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-3 text-[15px] leading-7 text-slate">{article.summary}</p>
                 <p className="mt-4 text-[13px] text-slate">{article.author}</p>
+                <p className="mt-4 text-[14px] font-medium text-navy">Read more →</p>
               </div>
             </Link>
           ))}
         </div>
+        <div className="mt-10 flex justify-center">
+          <ButtonLink href="/insights" variant="navy">
+            Explore our insights
+          </ButtonLink>
+        </div>
       </Section>
 
-      <Section id="get-in-touch" tone="ink">
-        <h2 className="max-w-xl font-serif text-4xl leading-tight font-bold md:text-6xl">Let’s discuss the work ahead.</h2>
-        <p className="mt-5 max-w-2xl text-[17px] leading-8 text-white/75">
-          Whether you are planning a research assignment, strengthening a programme or investing in
-          organisational capacity, AWG Consulting welcomes conversations about how we can support your
-          objectives.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink href="/contact">Discuss a Project</ButtonLink>
-          <ButtonLink href="/contact" variant="outline" className="border-white/30 bg-transparent text-white hover:border-white">
-            Contact Us
-          </ButtonLink>
+      <Section id="get-in-touch" tone="navy">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_auto]">
+          <div>
+            <h2 className="max-w-xl font-serif text-4xl leading-tight font-bold text-white md:text-6xl">Let’s discuss the work ahead.</h2>
+            <p className="mt-5 max-w-2xl text-[17px] leading-8 text-white/75">
+              Whether you are planning a research assignment, strengthening a programme or investing in
+              organisational capacity, AWG Consulting welcomes conversations about how we can support your
+              objectives.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/contact">Discuss a Project</ButtonLink>
+            <ButtonLink href="/contact" variant="ghost">
+              Contact Us
+            </ButtonLink>
+          </div>
         </div>
       </Section>
     </PageFrame>

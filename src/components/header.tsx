@@ -95,16 +95,16 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="max-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto border-t border-line bg-white min-[1100px]:hidden"
+            className="max-h-[calc(100dvh-5rem)] overflow-x-hidden overflow-y-auto border-t border-white/10 bg-navy min-[1100px]:hidden"
             aria-label="Mobile"
           >
             <div className="flex flex-col px-5 py-4">
-              <Link href="/" onClick={close} className="py-3 text-[16px] text-navy">
+              <Link href="/" onClick={close} className="py-3 text-[16px] text-white">
                 Home
               </Link>
               <button
                 type="button"
-                className="flex items-center justify-between py-3 text-left text-[16px] text-navy"
+                className="flex items-center justify-between py-3 text-left text-[16px] text-white"
                 onClick={() => setAboutOpen((value) => !value)}
               >
                 About Us
@@ -112,17 +112,17 @@ export function Header() {
               </button>
               {aboutOpen && (
                 <>
-                  <Link href="/about" onClick={close} className="py-1.5 pl-4 text-[15px] text-slate">
+                  <Link href="/about" onClick={close} className="py-1.5 pl-4 text-[15px] text-white/70">
                     About overview
                   </Link>
-                  <Link href="/about/faculty" onClick={close} className="pb-2 pl-4 text-[15px] text-slate">
+                  <Link href="/about/faculty" onClick={close} className="pb-2 pl-4 text-[15px] text-white/70">
                     Meet the Faculty
                   </Link>
                 </>
               )}
               <button
                 type="button"
-                className="flex items-center justify-between py-3 text-left text-[16px] text-navy"
+                className="flex items-center justify-between py-3 text-left text-[16px] text-white"
                 onClick={() => setServicesOpen((value) => !value)}
               >
                 Services
@@ -130,7 +130,7 @@ export function Header() {
               </button>
               {servicesOpen && (
                 <>
-                  <Link href="/services" onClick={close} className="py-1.5 pl-4 text-[15px] text-slate">
+                  <Link href="/services" onClick={close} className="py-1.5 pl-4 text-[15px] text-white/70">
                     All services
                   </Link>
                   {services.map((service) => (
@@ -138,7 +138,7 @@ export function Header() {
                       key={service.slug}
                       href={`/services/${service.slug}`}
                       onClick={close}
-                      className="py-1.5 pl-4 text-[15px] text-slate"
+                      className="py-1.5 pl-4 text-[15px] text-white/70"
                     >
                       {service.title}
                     </Link>
@@ -151,7 +151,7 @@ export function Header() {
                 ["/insights", "Insights"],
                 ["/contact", "Contact"],
               ].map(([href, label]) => (
-                <Link key={href} href={href} onClick={close} className="py-3 text-[16px] text-navy">
+                <Link key={href} href={href} onClick={close} className="py-3 text-[16px] text-white">
                   {label}
                 </Link>
               ))}
@@ -162,7 +162,7 @@ export function Header() {
               >
                 Discuss a Project
               </Link>
-              <p className="mt-4 pb-2 text-[13px] text-slate">Illmi Children’s Foundation</p>
+              <p className="mt-4 pb-2 text-[13px] text-white/60">Illmi Children’s Foundation</p>
             </div>
           </motion.nav>
         )}

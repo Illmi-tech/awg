@@ -66,7 +66,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ slug: 
           </article>
         </div>
       </Section>
-      <Section id="get-in-touch" tone="ink">
+      <Section id="get-in-touch" tone="navy">
         <h2 className="font-serif text-4xl font-bold">Talk to the right expert.</h2>
         <div className="mt-6">
           <ButtonLink href="/contact">Discuss a Project</ButtonLink>

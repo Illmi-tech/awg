@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageFrame } from "@/components/section-nav";
-import { ButtonLink, Crumb, Eyebrow, PhotoFrame, Section, TextLink } from "@/components/ui";
+import { ButtonLink, Eyebrow, PageHero, PhotoFrame, Section, TextLink } from "@/components/ui";
 import { aboutRail, approach, people, scenes } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About Us" };
@@ -8,14 +8,12 @@ export const metadata: Metadata = { title: "About Us" };
 export default function AboutPage() {
   return (
     <PageFrame kicker="On this page" items={aboutRail}>
-      <Section id="who-we-are" className="pb-8">
-        <Crumb items={[{ href: "/", label: "Home" }, { label: "About Us" }]} />
-        <h1 className="max-w-4xl font-serif text-5xl leading-tight font-bold text-navy md:text-[3.4rem]">About Us</h1>
-        <p className="mt-5 max-w-3xl text-[19px] leading-8 text-slate">
+      <PageHero id="who-we-are" crumbs={[{ href: "/", label: "Home" }, { label: "About Us" }]} title="About Us">
+        <p>
           An authoritative research, advisory and technical services consultancy with deep roots in practical
           programme delivery.
         </p>
-      </Section>
+      </PageHero>
       <Section id="who-we-are-body" className="pt-0">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
@@ -85,8 +83,13 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
-      <Section id="foundation" tone="mist">
+      <Section id="foundation" tone="sand">
         <div className="grid items-center gap-10 lg:grid-cols-2">
+          <PhotoFrame
+            src={scenes.foundation}
+            alt="A teacher working with pupils in a Nigerian classroom"
+            caption="A learning session"
+          />
           <div>
             <Eyebrow>Our institutional foundation</Eyebrow>
             <h2 className="font-serif text-4xl leading-tight font-bold text-navy md:text-5xl">
@@ -106,11 +109,6 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <PhotoFrame
-            src={scenes.foundation}
-            alt="A teacher working with pupils in a Nigerian classroom"
-            caption="A learning session"
-          />
         </div>
       </Section>
       <Section id="faculty">
@@ -130,7 +128,7 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
-      <Section id="get-in-touch" tone="ink">
+      <Section id="get-in-touch" tone="navy">
         <h2 className="font-serif text-4xl font-bold md:text-5xl">Meet the faculty, or talk to us directly.</h2>
         <p className="mt-4 max-w-xl text-[17px] leading-8 text-white/75">
           We are happy to introduce the people who would work on your assignment.

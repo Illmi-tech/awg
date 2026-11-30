@@ -30,8 +30,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <PageFrame kicker="On this page" items={caseRail}>
-      <Section id="glance">
+      <Section id="glance" tone="ink">
         <Crumb
+          light
           items={[
             { href: "/", label: "Home" },
             { href: "/work", label: "Our Work" },
@@ -39,8 +40,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           ]}
         />
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-gold">{study.label}</p>
-        <h1 className="mt-3 max-w-3xl font-serif text-5xl leading-tight font-bold text-navy">{study.title}</h1>
-        <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate">{study.summary}</p>
+        <h1 className="mt-3 max-w-3xl font-serif text-5xl leading-tight font-bold text-white">{study.title}</h1>
+        <p className="mt-4 max-w-2xl text-[18px] leading-8 text-white/75">{study.summary}</p>
         <PendingNote>This case study will be published only after the work is documented, verified and approved.</PendingNote>
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_280px]">
           <PhotoFrame src={study.image} alt="Project photograph" className="min-h-72" />
@@ -49,24 +50,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <dt className="text-[12px] font-medium uppercase tracking-[0.16em] text-gold">At a glance</dt>
             </div>
             {facts.map(([label, value]) => (
-              <div key={label} className="border-t border-line pt-3">
-                <dt className="text-[12px] uppercase tracking-[0.14em] text-slate">{label}</dt>
-                <dd className="mt-1 text-[16px] text-navy">{value}</dd>
+              <div key={label} className="border-t border-white/15 pt-3">
+                <dt className="text-[12px] uppercase tracking-[0.14em] text-white/60">{label}</dt>
+                <dd className="mt-1 text-[16px] text-white">{value}</dd>
               </div>
             ))}
           </dl>
         </div>
       </Section>
-      <Section id="story" tone="mist">
+      <Section id="story">
         {[
           ["The challenge", study.challenge],
           ["Our approach", study.approach],
           ["Our contribution", study.contribution],
           ["Results and learning", study.results],
         ].map(([title, body]) => (
-          <article key={title} className="border-t border-line py-6">
+          <article key={title} className="grid gap-4 border-t border-line py-8 lg:grid-cols-2 lg:gap-10">
             <h2 className="font-serif text-3xl text-navy">{title}</h2>
-            <p className="mt-3 max-w-3xl text-[17px] leading-8 text-slate">{body}</p>
+            <p className="text-[17px] leading-8 text-slate">{body}</p>
           </article>
         ))}
       </Section>
@@ -83,7 +84,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </article>
         </Section>
       )}
-      <Section id="get-in-touch" tone="ink">
+      <Section id="get-in-touch" tone="navy">
         <h2 className="font-serif text-4xl font-bold">Discuss a similar assignment.</h2>
         <p className="mt-3 text-[17px] text-white/75">Tell us about your requirements.</p>
         <div className="mt-6">

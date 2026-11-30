@@ -18,7 +18,7 @@ export function Section({
 }: {
   id?: string;
   children: React.ReactNode;
-  tone?: "paper" | "mist" | "ink";
+  tone?: "paper" | "mist" | "sand" | "navy" | "ink";
   className?: string;
 }) {
   return (
@@ -27,6 +27,8 @@ export function Section({
       className={cn(
         "scroll-mt-40 px-5 py-16 sm:px-8 sm:py-20 min-[1100px]:scroll-mt-28 md:py-24",
         tone === "mist" && "bg-mist",
+        tone === "sand" && "bg-sand",
+        tone === "navy" && "bg-navy text-white",
         tone === "ink" && "bg-ink text-white",
         className,
       )}
@@ -41,6 +43,7 @@ const buttonStyles = {
   navy: "bg-navy text-white hover:bg-ink",
   outline: "border border-navy/15 bg-white text-navy hover:border-navy",
   light: "bg-white text-navy hover:bg-mist",
+  ghost: "border border-white/40 bg-transparent text-white hover:border-white",
 };
 
 export function ButtonLink({
@@ -120,23 +123,53 @@ export function PendingNote({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Crumb({ items }: { items: { href?: string; label: string }[] }) {
+export function Crumb({
+  items,
+  light = false,
+}: {
+  items: { href?: string; label: string }[];
+  light?: boolean;
+}) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-slate">
+    <nav aria-label="Breadcrumb" className={cn("mb-6 text-[13px]", light ? "text-white/70" : "text-slate")}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
           <li key={item.label} className="flex items-center gap-2">
             {index > 0 && <span aria-hidden="true">/</span>}
             {item.href ? (
-              <Link href={item.href} className="hover:text-navy">
+              <Link href={item.href} className={light ? "hover:text-white" : "hover:text-navy"}>
                 {item.label}
               </Link>
             ) : (
-              <span className="text-charcoal">{item.label}</span>
+              <span className={light ? "text-white" : "text-charcoal"}>{item.label}</span>
             )}
           </li>
         ))}
       </ol>
     </nav>
+  );
+}
+
+export function PageHero({
+  id = "overview",
+  crumbs,
+  title,
+  children,
+}: {
+  id?: string;
+  crumbs: { href?: string; label: string }[];
+  title: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <Section id={id} tone="ink" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-28 right-[-8rem] h-80 w-80 rounded-full border border-white/10" />
+      <div className="pointer-events-none absolute right-16 -bottom-36 h-64 w-64 rounded-full border border-white/10" />
+      <div className="relative">
+        <Crumb items={crumbs} light />
+        <h1 className="max-w-4xl font-serif text-5xl leading-tight font-bold text-white md:text-[3.4rem]">{title}</h1>
+        {children ? <div className="mt-5 max-w-3xl space-y-4 text-[19px] leading-8 text-white/75">{children}</div> : null}
+      </div>
+    </Section>
   );
 }

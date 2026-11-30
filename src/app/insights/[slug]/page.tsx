@@ -45,7 +45,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           library has a home; nothing is presented as a finished report, brief or finding.
         </PendingNote>
       </Section>
-      <Section id="get-in-touch" tone="ink">
+      <Section id="get-in-touch" tone="navy">
         <h2 className="font-serif text-4xl font-bold">Working on something similar?</h2>
         <div className="mt-6">
           <ButtonLink href="/contact">Discuss a Project</ButtonLink>

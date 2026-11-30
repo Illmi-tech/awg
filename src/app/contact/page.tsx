@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PageFrame } from "@/components/section-nav";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { Crumb, Eyebrow, Section } from "@/components/ui";
+import { Eyebrow, PageHero, Section } from "@/components/ui";
 import { contactRail, enquiryCategories, serviceOptions } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -17,17 +17,13 @@ export default async function ContactPage({
 
   return (
     <PageFrame kicker="On this page" items={contactRail}>
-      <Section id="overview">
-        <Crumb items={[{ href: "/", label: "Home" }, { label: "Contact" }]} />
-        <h1 className="max-w-3xl font-serif text-5xl leading-tight font-bold text-navy md:text-[3.4rem]">
-          Let’s discuss your next assignment.
-        </h1>
-        <p className="mt-5 max-w-3xl text-[19px] leading-8 text-slate">
+      <PageHero crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]} title="Let’s discuss your next assignment.">
+        <p>
           If your organisation is planning a research assignment, strengthening a programme, building
           institutional capacity or developing a social-impact initiative, we would welcome the opportunity to
           understand your requirements.
         </p>
-      </Section>
+      </PageHero>
       <Section id="form" tone="mist">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="bg-white p-6 md:p-8">
